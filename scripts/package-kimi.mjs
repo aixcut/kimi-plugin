@@ -81,6 +81,11 @@ for (const forbidden of [
 ]) {
   if (files.includes(forbidden)) violations.push(`forbidden file packaged: ${forbidden}`);
 }
+for (const rel of files) {
+  if (/(^|\/)agents\/openai\.yaml$/i.test(rel)) {
+    violations.push(`forbidden OpenAI/Codex file packaged: ${rel}`);
+  }
+}
 
 const forbiddenPatterns = [
   { name: "local-media-bridge", re: /local-media-bridge/i },
