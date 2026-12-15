@@ -47,6 +47,10 @@
       }
     },
     "skillOverrides": {
+      "aixcut-creator": {
+        "displayName": "Aixcut 创作工具",
+        "description": "人像抠像、数字人口播、项目偏好和定时任务。"
+      },
       "aixcut-basics": {
         "displayName": "Aixcut 基础规则",
         "description": "共享的 Aixcut MCP 规则：先读后写、稳定引用、幂等与异步任务、错误封装和宿主边界。没有专门技能适用时先加载它。"

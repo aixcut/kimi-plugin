@@ -44,6 +44,7 @@ Do not capture frames for timing-only edits (trim, split, move, or speed), volum
 ### Capture procedure
 
 - Use `aixcut_frontend(action="capture_source_frames")` for source footage and `capture_timeline_frames` for the timeline composition.
+- Fetch each temporary `download_url` immediately with GET exactly as returned. Never use HEAD, rebuild its query, or expose the link. Verify the JPEG decodes before judging pixels. If the link expired, recapture once.
 - `selections` contains 1–8 entries. Each entry must use exactly one form: `{"times_ms":[2000,7000]}` (up to 16 timeline points or 24 source points) or `{"start_ms":0,"end_ms":6000,"count":3}`. Do not mix forms within an entry.
 - Capture 1–8 frames in one call and stop when sufficient; do not keep capturing.
 - Pass `expected_revision` when the latest revision matters. `MCP_FRONTEND_TIMELINE_STALE` means the timeline changed; reread it before deciding whether to capture again.

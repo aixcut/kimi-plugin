@@ -140,7 +140,7 @@ For upload, asynchronous generation, voice rendering, transcription, or export, 
 - **Voice generation does not imply captions exist.** Wait for `transcript_status=available`, regenerate captions, and read them back.
 - **A complete assembly request does not imply voice or music.** Honor the resolved intent state and keep optional or unmentioned music off.
 - **Music needs fades.** Without fades, it can start or stop abruptly.
-- **There is no automatic BPM or beat-analysis action in the current web runtime.** Beat-aligned cuts are allowed only when the user supplies BPM or beat timestamps, or when cuts are aligned to verified action points in the footage. Otherwise describe the pacing as planned or heuristic; do not claim measured BPM or exact beat sync.
+- For measured rhythm or shot boundaries, use `aixcut_frontend(action="analyze_source")` with `beats` or `scene_cuts` when available. Use source milliseconds in windows up to 30 s. Protect dialogue. Never edit on an analysis-only request.
 - **Balance voice and music.** Music overpowering narration is a common quality issue.
 - **The browser owns local source files.** Full local video is not uploaded. Audio may be extracted for transcription and visual understanding uses on-demand frame capture. The Project page performs final export; do not treat local originals as missing.
 

@@ -1,6 +1,18 @@
 {
   "skills": [
     {
+      "skill": "aixcut-creator",
+      "surfaces": ["kimi"],
+      "requires": ["aixcut-basics"],
+      "tools": {
+        "required": ["aixcut_read"],
+        "optional": ["aixcut_creator", "aixcut_effect", "aixcut_generate"],
+        "forbidden": []
+      },
+      "helper": null,
+      "references": []
+    },
+    {
       "skill": "aixcut-basics",
       "surfaces": [
         "kimi"
@@ -234,7 +246,7 @@
           "aixcut_speech",
           "aixcut_transcript"
         ],
-        "optional": [],
+        "optional": ["aixcut_frontend"],
         "forbidden": [
           "aixcut_text"
         ]

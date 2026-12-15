@@ -69,7 +69,7 @@ Server-derived captions already group adjacent transcript fragments when they be
 
 Writing or editing captions changes the caption track to manual mode, so the browser no longer rebuilds it from the transcript. This is expected; manual captions must be protected from automatic replacement.
 
-- To resume automatic following, confirm with the user first. `aixcut_caption(action="mode", mode="auto")` rebuilds the entire track from the transcript and overwrites manual captions.
+- Check the available actions before changing caption mode. If automatic following is unavailable, explain that limitation. Only use `aixcut_caption(action="regenerate")` for a one-time replacement after confirming that manual edits will be overwritten.
 - Read `aixcut_read(view="captions").mode`; do not rely on memory.
 - Do not switch back to `auto` after a write unless the user asks; it would make the new captions eligible for replacement.
 

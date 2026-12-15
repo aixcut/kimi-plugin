@@ -33,7 +33,6 @@ For multiple versions, call `aixcut_timeline(action="list")`, then duplicate the
 | aixcut_audio(action="time") | — |
 | aixcut_audio(action="retime") | — |
 | aixcut_audio(action="fade") | — |
-| aixcut_caption(action="mode") | — |
 | aixcut_caption(action="regenerate") | — |
 | aixcut_caption(action="set") | — |
 | aixcut_caption(action="add") | — |
@@ -113,7 +112,7 @@ Run this stage only when the resolved intent is `add-music` and the user has exp
 2. Add fades at both ends using `fade_in_ms` and `fade_out_ms`; see `aixcut-timeline-editing`.
 3. When narration is present, read back the music clip ref and call `aixcut_audio(action="update", target="clip:...", volume=0.2–0.4)` so speech remains clear. Normal volume may be used without narration.
 4. Confirm that music and voice use parallel audio tracks and mix together.
-5. Do not call a beat-analysis action; the current web runtime has none. Use user-provided BPM or beat timestamps, or verified action points in the footage. If neither exists, treat the pacing as heuristic and do not claim measured BPM or exact beat synchronization.
+5. Use `analyze_source` only if advertised. Supply media_id, start_ms and end_ms in source milliseconds (≤30 s). Map candidates through trim, rate and placement. Check frames around cuts. Without reliable beats or supplied BPM, use natural pacing and label it heuristic.
 6. Read-only analysis does not cut the timeline. Reread the timeline after each beat-based edit.
 
 ## Stage 6: Final review
@@ -146,5 +145,5 @@ Use `aixcut-export` to open the page export prompt once, at the end, and only wh
 | Voice exists but captions are missing | Render may be partial, timed out, or not placed; captions also need separate verification | Check per-segment results, placement, and `transcript_status`; regenerate and reread captions only when audio is on the timeline and transcription is available |
 | Abrupt music start or end | Music has no fades | Add fades to the music clip |
 | Narration is hard to hear | Music volume is too high | Lower music `volume` using `aixcut-timeline-editing` |
-| Beat alignment cannot be verified | No user-supplied BPM/timestamps or verified action points are available, and the web runtime has no beat-analysis action | Report alignment as heuristic; do not invent BPM or beat-matched shots |
+| Beat alignment cannot be verified | No user-supplied BPM/timestamps or verified action points are available, and beat candidates are unavailable or unreliable | Report alignment as heuristic; do not invent BPM or beat-matched shots |
 | Export prompt cannot open | The page is offline, lacks `export_timeline`, or media access expired | Follow `aixcut-export` recovery; ask the user to open or click the page if required. Do not poll automatically |

@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "server_contract_version": "1.4.0",
   "catalog_path": "contracts/mcp-tool-catalog.json",
-  "catalog_sha256": "feda56c058eaf0e11468693da178024fc7a051a10028436c714bd0a4cd1cafcf",
+  "catalog_sha256": "964b33ab36b9753463cc1a31a0ca9bfba242d3595900598896405a7cd7b885a0",
   "schemas": {
     "edit_plan": {
       "path": "contracts/edit-plan.schema.json",
@@ -428,19 +428,6 @@
       }
     },
     {
-      "id": "caption.mode",
-      "tool": "aixcut_caption",
-      "selector": {
-        "field": "action",
-        "value": "mode"
-      },
-      "effect": "write",
-      "example": {
-        "action": "mode",
-        "mode": "x"
-      }
-    },
-    {
       "id": "caption.move",
       "tool": "aixcut_caption",
       "selector": {
@@ -505,18 +492,6 @@
       "example": {
         "action": "style",
         "target": "x"
-      }
-    },
-    {
-      "id": "caption.sync",
-      "tool": "aixcut_caption",
-      "selector": {
-        "field": "action",
-        "value": "sync"
-      },
-      "effect": "write",
-      "example": {
-        "action": "sync"
       }
     },
     {
@@ -800,6 +775,391 @@
       }
     },
     {
+      "id": "creator.capabilities",
+      "tool": "aixcut_creator",
+      "selector": {
+        "field": "action",
+        "value": "capabilities"
+      },
+      "effect": "read",
+      "example": {
+        "action": "capabilities",
+        "project_id": "x"
+      }
+    },
+    {
+      "id": "creator.catalog",
+      "tool": "aixcut_creator",
+      "selector": {
+        "field": "action",
+        "value": "catalog"
+      },
+      "effect": "read",
+      "example": {
+        "action": "catalog",
+        "project_id": "x"
+      }
+    },
+    {
+      "id": "creator.check_access",
+      "tool": "aixcut_creator",
+      "selector": {
+        "field": "action",
+        "value": "check_access"
+      },
+      "effect": "write",
+      "example": {
+        "action": "check_access",
+        "project_id": "x"
+      }
+    },
+    {
+      "id": "creator.create_photo_avatar",
+      "tool": "aixcut_creator",
+      "selector": {
+        "field": "action",
+        "value": "create_photo_avatar"
+      },
+      "effect": "write",
+      "example": {
+        "action": "create_photo_avatar",
+        "project_id": "x",
+        "confirmed": true,
+        "display_name": "x",
+        "source_asset_ref": "x",
+        "consent_confirmed": true
+      }
+    },
+    {
+      "id": "creator.create_synthetic_avatar",
+      "tool": "aixcut_creator",
+      "selector": {
+        "field": "action",
+        "value": "create_synthetic_avatar"
+      },
+      "effect": "write",
+      "example": {
+        "action": "create_synthetic_avatar",
+        "project_id": "x",
+        "confirmed": true,
+        "display_name": "x",
+        "preview_image_url": "x",
+        "preview_confirmed": true,
+        "consent_confirmed": true
+      }
+    },
+    {
+      "id": "creator.delete_avatar",
+      "tool": "aixcut_creator",
+      "selector": {
+        "field": "action",
+        "value": "delete_avatar"
+      },
+      "effect": "write",
+      "example": {
+        "action": "delete_avatar",
+        "project_id": "x",
+        "confirmed": true,
+        "identity_ref": "x"
+      }
+    },
+    {
+      "id": "creator.memory_forget",
+      "tool": "aixcut_creator",
+      "selector": {
+        "field": "action",
+        "value": "memory_forget"
+      },
+      "effect": "write",
+      "example": {
+        "action": "memory_forget",
+        "project_id": "x",
+        "id": "x",
+        "revision": 1,
+        "confirmed": true
+      }
+    },
+    {
+      "id": "creator.memory_list",
+      "tool": "aixcut_creator",
+      "selector": {
+        "field": "action",
+        "value": "memory_list"
+      },
+      "effect": "read",
+      "example": {
+        "action": "memory_list",
+        "project_id": "x"
+      }
+    },
+    {
+      "id": "creator.memory_save",
+      "tool": "aixcut_creator",
+      "selector": {
+        "field": "action",
+        "value": "memory_save"
+      },
+      "effect": "write",
+      "example": {
+        "action": "memory_save",
+        "project_id": "x",
+        "confirmed": true,
+        "key": "x",
+        "value": "x"
+      }
+    },
+    {
+      "id": "creator.preview_synthetic_avatar",
+      "tool": "aixcut_creator",
+      "selector": {
+        "field": "action",
+        "value": "preview_synthetic_avatar"
+      },
+      "effect": "write",
+      "example": {
+        "action": "preview_synthetic_avatar",
+        "project_id": "x",
+        "confirmed": true,
+        "prompt": "x",
+        "idempotency_key": "x"
+      }
+    },
+    {
+      "id": "creator.preview_voice",
+      "tool": "aixcut_creator",
+      "selector": {
+        "field": "action",
+        "value": "preview_voice"
+      },
+      "effect": "write",
+      "example": {
+        "action": "preview_voice",
+        "project_id": "x",
+        "confirmed": true,
+        "voice_ref": "x"
+      }
+    },
+    {
+      "id": "creator.schedule_activate",
+      "tool": "aixcut_creator",
+      "selector": {
+        "field": "action",
+        "value": "schedule_activate"
+      },
+      "effect": "write",
+      "example": {
+        "action": "schedule_activate",
+        "project_id": "x",
+        "id": "x",
+        "revision": 1,
+        "confirmed": true
+      }
+    },
+    {
+      "id": "creator.schedule_cancel",
+      "tool": "aixcut_creator",
+      "selector": {
+        "field": "action",
+        "value": "schedule_cancel"
+      },
+      "effect": "write",
+      "example": {
+        "action": "schedule_cancel",
+        "project_id": "x",
+        "id": "x",
+        "revision": 1,
+        "confirmed": true
+      }
+    },
+    {
+      "id": "creator.schedule_create",
+      "tool": "aixcut_creator",
+      "selector": {
+        "field": "action",
+        "value": "schedule_create"
+      },
+      "effect": "write",
+      "example": {
+        "action": "schedule_create",
+        "project_id": "x",
+        "confirmed": true,
+        "title": "x",
+        "prompt": "x",
+        "timezone": "x",
+        "schedule": "x"
+      }
+    },
+    {
+      "id": "creator.schedule_list",
+      "tool": "aixcut_creator",
+      "selector": {
+        "field": "action",
+        "value": "schedule_list"
+      },
+      "effect": "read",
+      "example": {
+        "action": "schedule_list",
+        "project_id": "x"
+      }
+    },
+    {
+      "id": "creator.schedule_pause",
+      "tool": "aixcut_creator",
+      "selector": {
+        "field": "action",
+        "value": "schedule_pause"
+      },
+      "effect": "write",
+      "example": {
+        "action": "schedule_pause",
+        "project_id": "x",
+        "id": "x",
+        "revision": 1,
+        "confirmed": true
+      }
+    },
+    {
+      "id": "creator.schedule_resume",
+      "tool": "aixcut_creator",
+      "selector": {
+        "field": "action",
+        "value": "schedule_resume"
+      },
+      "effect": "write",
+      "example": {
+        "action": "schedule_resume",
+        "project_id": "x",
+        "id": "x",
+        "revision": 1,
+        "confirmed": true
+      }
+    },
+    {
+      "id": "creator.schedule_run_get",
+      "tool": "aixcut_creator",
+      "selector": {
+        "field": "action",
+        "value": "schedule_run_get"
+      },
+      "effect": "write",
+      "example": {
+        "action": "schedule_run_get",
+        "project_id": "x",
+        "id": "x"
+      }
+    },
+    {
+      "id": "creator.schedule_run_now",
+      "tool": "aixcut_creator",
+      "selector": {
+        "field": "action",
+        "value": "schedule_run_now"
+      },
+      "effect": "write",
+      "example": {
+        "action": "schedule_run_now",
+        "project_id": "x",
+        "id": "x",
+        "revision": 1,
+        "confirmed": true,
+        "idempotency_key": "x"
+      }
+    },
+    {
+      "id": "creator.schedule_runs",
+      "tool": "aixcut_creator",
+      "selector": {
+        "field": "action",
+        "value": "schedule_runs"
+      },
+      "effect": "read",
+      "example": {
+        "action": "schedule_runs",
+        "project_id": "x",
+        "id": "x"
+      }
+    },
+    {
+      "id": "creator.schedule_test",
+      "tool": "aixcut_creator",
+      "selector": {
+        "field": "action",
+        "value": "schedule_test"
+      },
+      "effect": "write",
+      "example": {
+        "action": "schedule_test",
+        "project_id": "x",
+        "id": "x",
+        "revision": 1,
+        "confirmed": true
+      }
+    },
+    {
+      "id": "creator.schedule_update",
+      "tool": "aixcut_creator",
+      "selector": {
+        "field": "action",
+        "value": "schedule_update"
+      },
+      "effect": "write",
+      "example": {
+        "action": "schedule_update",
+        "project_id": "x",
+        "confirmed": true,
+        "title": "x",
+        "prompt": "x",
+        "timezone": "x",
+        "schedule": "x",
+        "id": "x",
+        "revision": 1
+      }
+    },
+    {
+      "id": "creator.set_default_voice",
+      "tool": "aixcut_creator",
+      "selector": {
+        "field": "action",
+        "value": "set_default_voice"
+      },
+      "effect": "write",
+      "example": {
+        "action": "set_default_voice",
+        "project_id": "x",
+        "confirmed": true,
+        "identity_ref": "x",
+        "voice_ref": "x"
+      }
+    },
+    {
+      "id": "creator.update_avatar",
+      "tool": "aixcut_creator",
+      "selector": {
+        "field": "action",
+        "value": "update_avatar"
+      },
+      "effect": "write",
+      "example": {
+        "action": "update_avatar",
+        "project_id": "x",
+        "confirmed": true,
+        "identity_ref": "x"
+      }
+    },
+    {
+      "id": "creator.voices",
+      "tool": "aixcut_creator",
+      "selector": {
+        "field": "action",
+        "value": "voices"
+      },
+      "effect": "read",
+      "example": {
+        "action": "voices",
+        "project_id": "x"
+      }
+    },
+    {
       "id": "document.import",
       "tool": "aixcut_document",
       "selector": {
@@ -935,6 +1295,22 @@
       "example": {
         "action": "activate_timeline",
         "timeline_id": "x"
+      }
+    },
+    {
+      "id": "frontend.analyze_source",
+      "tool": "aixcut_frontend",
+      "selector": {
+        "field": "action",
+        "value": "analyze_source"
+      },
+      "effect": "read",
+      "example": {
+        "action": "analyze_source",
+        "mode": "silence",
+        "media_id": "x",
+        "start_ms": 0,
+        "end_ms": 10000
       }
     },
     {
@@ -1675,6 +2051,25 @@
         "value": 1,
         "local_time_ms": 0,
         "action": "add"
+      }
+    },
+    {
+      "id": "keyframe.add_group",
+      "tool": "aixcut_keyframe",
+      "selector": {
+        "field": "action",
+        "value": "add_group"
+      },
+      "effect": "write",
+      "example": {
+        "owner": "x",
+        "local_time_ms": 0,
+        "items": [
+          {
+            "property_id": "x"
+          }
+        ],
+        "action": "add_group"
       }
     },
     {
