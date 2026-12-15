@@ -5,6 +5,8 @@ description: "Edit speech-led videos such as interviews, courses, or podcasts, e
 
 # Speech-Led Editing in Aixcut
 
+For pause detection, use `aixcut_frontend(action="analyze_source", mode="silence")` if available. Read up to 30 seconds per source window. Cross-check quiet ranges against words and breaths. Preserve emphasis and negations. Analysis alone never authorizes edits.
+
 When source media must be assembled into a new timeline, use `full_assembly` from the first plan. `mechanical` is only for exact cleanup on an already assembled timeline; do not start with it and switch modes later.
 
 ## Conversation guidance

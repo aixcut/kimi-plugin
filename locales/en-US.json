@@ -15,6 +15,10 @@
     }
   },
   "skillOverrides": {
+    "aixcut-creator": {
+      "displayName": "Aixcut Creator Tools",
+      "description": "Remove video backgrounds, render digital presenters, remember project preferences and schedule tasks."
+    },
     "aixcut-basics": {
       "displayName": "Aixcut Basics",
       "description": "Shared Aixcut MCP rules: read-before-write, stable refs, idempotency, async jobs, error envelopes, and host boundaries. Load it when no specialist skill applies."

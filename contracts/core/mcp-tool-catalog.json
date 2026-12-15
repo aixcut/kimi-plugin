@@ -1,6 +1,6 @@
 {
   "server_contract_version": "1.4.0",
-  "server_revision": "4da060d230398f5f053cf6bb402ecf081c69c3c9",
+  "server_revision": "d37741e23cf3e212b9cd6c1b136d52c9e5651929",
   "tools": [
     {
       "name": "aixcut_agent_bootstrap",
@@ -48,13 +48,11 @@
         "duplicate",
         "highlight",
         "merge",
-        "mode",
         "move",
         "regenerate",
         "set",
         "split",
         "style",
-        "sync",
         "update"
       ]
     },
@@ -85,6 +83,36 @@
         "delete",
         "set",
         "update"
+      ]
+    },
+    {
+      "name": "aixcut_creator",
+      "actions": [
+        "capabilities",
+        "catalog",
+        "check_access",
+        "create_photo_avatar",
+        "create_synthetic_avatar",
+        "delete_avatar",
+        "memory_forget",
+        "memory_list",
+        "memory_save",
+        "preview_synthetic_avatar",
+        "preview_voice",
+        "schedule_activate",
+        "schedule_cancel",
+        "schedule_create",
+        "schedule_list",
+        "schedule_pause",
+        "schedule_resume",
+        "schedule_run_get",
+        "schedule_run_now",
+        "schedule_runs",
+        "schedule_test",
+        "schedule_update",
+        "set_default_voice",
+        "update_avatar",
+        "voices"
       ]
     },
     {
@@ -119,6 +147,7 @@
       "name": "aixcut_frontend",
       "actions": [
         "activate_timeline",
+        "analyze_source",
         "capture_source_frames",
         "capture_timeline_frames",
         "export_timeline",
@@ -192,6 +221,7 @@
       "name": "aixcut_keyframe",
       "actions": [
         "add",
+        "add_group",
         "delete",
         "set",
         "update"

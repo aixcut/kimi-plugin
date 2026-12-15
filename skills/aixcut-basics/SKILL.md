@@ -5,6 +5,8 @@ description: "Mandatory entry for every Aixcut task: context, intent routing, re
 
 # Aixcut MCP Basics
 
+素材筛选用 `sources.query`、`media_type`。
+
 Follow [language](references/language.md), [conversation guidance](references/conversation-guidance.md), and [ownership](references/model.md). Select one main workflow with [intent routing](references/intent-routing.md); load specialist Skills only at their owned stages.
 
 When no installed Aixcut Skill is available, call `aixcut_agent_bootstrap(action="start", intent=...)` before using other Aixcut tools. Installed plugin Skills take precedence and do not need that bootstrap call.

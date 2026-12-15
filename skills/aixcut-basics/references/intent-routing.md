@@ -4,6 +4,10 @@ Use this reference after `aixcut-basics` and before selecting a Tool. Inspect ex
 
 ## Choose one route
 
+只分析时不写入。静音检测走 `aixcut-talking-head`，节拍与镜头检测走 `aixcut-video-assembly`。
+
+抠像、数字人、项目记忆和定时任务先读 `aixcut-creator`，连接器模式用 creator 意图。
+
 | Route | Use when | Main Skill |
 | --- | --- | --- |
 | `inspect_only` | The user asks what exists, why export is blocked, or wants a read-only review | `aixcut-verification` |
@@ -14,6 +18,8 @@ Use this reference after `aixcut-basics` and before selecting a Tool. Inspect ex
 | `focused_task` | The user asks only for captions, voice, generation, export, or another single domain | The matching specialist Skill |
 
 Select exactly one main route. A specialist Skill used inside that route is not a second main workflow.
+
+For new narration, commentary, dialogue, sound effects, ambience, video dialogue translation, or stem separation, load `aixcut-generation` before calling generation tools. Use `aixcut-voice` for an existing Project voice draft, explicitly requested traditional TTS, or a TTS fallback the user accepts. Edit existing speech with `aixcut-talking-head` and use `kind="music"` for a separate music track.
 
 ## Route and PlanContext
 

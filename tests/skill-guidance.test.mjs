@@ -87,7 +87,8 @@ test("exports require authorization and capability-based renderer choice", () =>
   assert.match(exportSkill, /Do not call `export_timeline_status`/i);
   assert.match(exportSkill, /user owns the remaining export/i);
   assert.doesNotMatch(exportSkill, /analyze_music_beats/);
-  assert.match(assemblyGuidance, /no automatic BPM|has none/i);
+  assert.match(assemblyGuidance, /aixcut_frontend\(action="analyze_source"\).*beats.*scene_cuts/);
+  assert.match(assemblyGuidance, /Never edit on an analysis-only request/i);
 });
 
 test("video-derived audio guidance uses media.extract_audio", () => {
