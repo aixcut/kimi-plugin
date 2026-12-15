@@ -34,6 +34,12 @@ Voice, captions, and export have dedicated Skills: `aixcut-voice`, `aixcut-capti
 - Reuse the last read while the timeline is unchanged; write responses return compact `created` and `updated` summaries (including `ref`, `start_ms`, `duration_ms`, `track_id` when applicable) alongside `revision_after`, so reuse them directly instead of issuing redundant reads between consecutive edits, and reread only when you need full surrounding timeline state.
 - Reuse the existing primary video track instead of creating duplicate empty tracks; before final review or delivery, run `aixcut_track(action="cleanup")` so no stray empty non-system tracks remain on the timeline.
 
+## Time coordinates
+
+- For `aixcut_clip` and `aixcut_audio` edits, `split.at_ms` and move positions are timeline milliseconds. A trim takes the retained source window with `source_start_ms` and `end_ms`. When trimming with `duration_ms`, give the new visible duration after applying the current speed.
+- With a clip at timeline 5000 ms, source in-point 1000 ms and speed 2×, the playhead at 5300 ms is 300 ms into the visible clip and samples source 1600 ms. Split at 5300, trim the source with 1600 as the desired boundary, or place a keyframe at `local_time_ms=300`.
+- After trimming, retiming, splitting or copying, read the affected clips again when the next operation depends on their positions or source windows. Use returned clip refs for both halves and target the destination timeline for a copy.
+
 ## Multiple timelines and versions
 
 - For versions, A/B variants, aspect-ratio adaptations, or “keep the original and make another”, call `aixcut_timeline(action="list")` first.
