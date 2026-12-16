@@ -86,8 +86,8 @@ Do not pass legacy URL fields such as `first_frame_url`, `last_frame_url`, `ref_
 | aixcut_timeline(action="receipt") | — | `idempotency_key` | — | Check the original request after lost confirmation. |
 | aixcut_timeline(action="undo") | — | `operation_id` | — | Undo only the Project stack head. |
 | aixcut_timeline(action="redo") | — | `operation_id` | — | Redo only the Project stack head. |
-| aixcut_timeline(action="create") | — | — | `name`, `source_timeline_id` | Create an empty timeline or copy one. |
-| aixcut_timeline(action="duplicate") | — | `source_timeline_id` | `name` | Duplicate a complete timeline. |
+| aixcut_timeline(action="create") | — | — | `preset`, `width`, `height`, `fps`, `name`, `source_timeline_id` | Create an empty timeline or copy one. |
+| aixcut_timeline(action="duplicate") | — | `source_timeline_id` | `preset`, `width`, `height`, `fps`, `name` | Duplicate a complete timeline. |
 | aixcut_timeline(action="rename") | — | `timeline_id`, `name` | — | Rename a version. |
 | aixcut_timeline(action="delete") | — | `timeline_id` | — | Delete a version. |
 | aixcut_timeline(action="reorder") | — | `timeline_ids` | — | Set version order. |
