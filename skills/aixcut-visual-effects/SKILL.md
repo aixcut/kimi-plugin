@@ -40,7 +40,7 @@ Use `aixcut_node`, `aixcut_component` and `aixcut_motion` for authored compositi
 
 `aixcut_motion` applies only to real video clips without composition content; pass `owner` for one clip or `owners` to set/update/delete/reset/clear the same motion phase across multiple clips in one atomic call. A text clip, image composition, or any clip carrying `composition`/`text-content` is rejected with `MCP_MOTION_CLIP_UNSUPPORTED` before a JSONB write is attempted. Use the text clip's own composition animation model for those clips.
 
-Use `aixcut_generator` for source-free generated clips. Catalog availability is real capability information: an empty catalog means the capability is unavailable in this Project, not an invitation to invent a preset.
+For source-free clips, read `generator_catalog`, ensure a track with `kind="effect"`, then pass its ref and the exact catalog preset ID to `aixcut_generator`. Catalog availability is real capability information: an empty catalog means the capability is unavailable in this Project, not an invitation to invent a preset.
 
 Read the owner's `keyframe_catalog` and the current curve. Add a point at a vacant time and use `update` with the returned `kf:` ref for a saved point. `add_group` records several properties in one edit. Omit an item's value to capture the current pose, and existing points at that time keep their value and interpolation.
 
