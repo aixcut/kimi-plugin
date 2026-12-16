@@ -59,6 +59,15 @@ function validateEvidence(value, errors) {
 
 export function semanticErrors(name, value) {
  const errors = [];
+ if (name === 'edit-plan' || name === 'plan-context') {
+   const scope = name === 'edit-plan' ? value.scope : value;
+   for (const action of scope.authorized_actions ?? []) {
+     if (!/^aixcut_[a-z]+\.[a-z_]+$/.test(action)) errors.push('Use aixcut_<tool>.<action> in authorized_actions');
+     if (value.mode === 'mechanical' && action === 'aixcut_clip.add') {
+       errors.push('aixcut_clip.add requires local_edit or full_assembly');
+     }
+   }
+ }
  if (name === 'edit-plan') validatePlan(value, errors);
  if (name === 'operation-receipt') validateReceipt(value, errors);
  if (name === 'checkpoint') validateCheckpoint(value, errors);
