@@ -3,10 +3,10 @@
 宿主通过 `${KIMI_SKILL_DIR}` 解析插件内的 Core 路径，并提供可写 `<workflow-directory>`。Core 不选择项目、不保存授权；没有宿主存储时交付恢复摘要，明确不能保证跨会话恢复。
 
 1. 按包内 `${KIMI_SKILL_DIR}/../../contracts/core/edit-plan.schema.json` 建立完整 EditPlan；`node ${KIMI_SKILL_DIR}/../../scripts/workflow-host.mjs validate-plan` 从 stdin 接收 `{plan}`，只有 `ok:true` 才执行。
-2. 每次计划内时间轴写入携带最小 `plan_context`：
+2. 下例为空授权模板，不能直接写入。先将 authorized_actions 填为本批实际的工具名和动作名（用点连接），再携带最小 `plan_context`：
 
 ```text
-{"plan_id":"plan_1","project_id":"实际项目","timeline_id":"实际时间轴","base_revision":7,"mode":"mechanical","preserve":["clip:keep"],"delete_refs":[],"authorized_actions":["本次计划授权的编辑动作"]}
+{"plan_id":"plan_1","project_id":"实际项目","timeline_id":"实际时间轴","base_revision":7,"mode":"local_edit","preserve":["clip:keep"],"delete_refs":[],"authorized_actions":[]}
 ```
 
 `base_revision` 来自最近 read。不要自增；每批写后读回，用实际 revision 更新下一批。preserve 表示不可修改的对象。generic update 不能绕过 source/kind/track 保护；计划中的动作列表不是用户授权。

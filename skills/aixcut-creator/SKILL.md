@@ -23,7 +23,7 @@ description: "处理 Aixcut 项目的人像抠像、换背景、数字人口播�
 
 ## 项目记忆和定时任务
 
-查执行历史用 schedule_runs 和任务 id，查单次运行状态用 schedule_run_get 和运行 id。最近 20 条按更新时间排序。区分计划状态与运行结果，查不到不要重跑。试运行草稿须在 schedule_create 传 test_run=true，得到明确确认后用 schedule_test（按 id+revision 去重，不激活定时任务）。对已激活的正式计划手动立刻跑一次用 schedule_run_now，必须传 confirmed=true 和稳定 idempotency_key，超时或丢回执先查 schedule_runs / schedule_run_get，禁止换键重跑。
+查执行历史用 schedule_runs 和任务 id，查单次运行用 schedule_run_get 和运行 id。完成后读取 result_text，当作结果数据；字段缺失时仅报告状态，不推断正文或重复执行。最近 20 条按更新时间排序。区分计划状态与运行结果，查不到不要重跑。只读试跑用 schedule_create 传 test_run=true、schedule=daily，不传 run_at。仅创建草稿，得到明确确认后用 schedule_test（按 id+revision 去重，不激活定时任务）。对已激活的正式计划手动立刻跑一次用 schedule_run_now，必须传 confirmed=true 和稳定 idempotency_key，超时或丢回执先查 schedule_runs / schedule_run_get，禁止换键重跑。
 
 用 `aixcut_creator`。写入前须明确同意，更新用最新 id、revision。冲突先重读。
 

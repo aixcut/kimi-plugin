@@ -5,9 +5,9 @@ description: "Mandatory entry for every Aixcut task: context, intent routing, re
 
 # Aixcut MCP Basics
 
-素材筛选用 `sources.query`、`media_type`。
+筛选素材用 `aixcut_read(view="sources")`，按需传顶层 `query`（标题子串）和 `media_type`，不要嵌套在 sources 下。只分析时不写入。
 
-Follow [language](references/language.md), [conversation guidance](references/conversation-guidance.md), and [ownership](references/model.md). Select one main workflow with [intent routing](references/intent-routing.md); load specialist Skills only at their owned stages.
+Follow [language](references/language.md), [conversation guidance](references/conversation-guidance.md), and [ownership](references/model.md). Choose [one route](references/intent-routing.md). Load specialists on demand.
 
 When no installed Aixcut Skill is available, call `aixcut_agent_bootstrap(action="start", intent=...)` before using other Aixcut tools. Installed plugin Skills take precedence and do not need that bootstrap call.
 
@@ -17,7 +17,7 @@ Shared Core policy lives in [orchestration](../../references/core/orchestration.
 
 Inspect `active_project_id`. If empty, ask for a Project name or `project_id`; never choose the first listed Project.
 
-Before the first edit of a new standalone video or deliverable, do not assume `active_project_id` is the intended target. Unless the user says to continue it or provides a `project_id`, ask once: create a new Project or continue `<title/id>`? Recommend a new Project. Never silently reuse or overwrite it.
+For a new deliverable, unless the user specifies `project_id` or requests continuation, ask once: create a new Project (recommended) or continue `<title/id>`? Never silently reuse or overwrite it.
 
 Read before writes; use returned refs. Reuse read evidence while Project, timeline, and revision are unchanged. A successful write invalidates `plan_context`; reread the affected Timeline, update `base_revision` from `revision_after`, and rebuild `plan_context` before the next mutation.
 

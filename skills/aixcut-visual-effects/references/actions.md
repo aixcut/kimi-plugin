@@ -33,7 +33,7 @@ All mutation rows use `action` as the discriminator and require a UUID `idempote
 | aixcut_component | delete | Delete one explicitly selected component. |
 | aixcut_generator | add | Add a source-free generated clip and its binding component. |
 | aixcut_generator | update | Patch a generator binding, parameters or clip timing. |
-| aixcut_generator | set | Replace all generators on one video track. |
+| aixcut_generator | set | Replace all generators on one effect track. |
 | aixcut_generator | delete | Delete one generated clip. |
 | aixcut_motion | set | Set one authored motion phase on one or many clips (`owner` / `owners`). |
 | aixcut_motion | update | Patch an existing motion phase on one or many clips (`owner` / `owners`). |

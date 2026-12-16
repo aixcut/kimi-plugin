@@ -48,7 +48,7 @@ Local video is not uploaded in full by default. Browser rendering can use browse
 
 ## Headless rendering
 
-1. Call `aixcut_export(action="submit", timeline_id="<inspected timeline>")` and bind the timeline you inspected and edited. The render snapshot resolves that timeline's media, so omitting `timeline_id` renders the Project **default** timeline instead — omit it only when the user explicitly asks for the project default timeline.
+1. Call `aixcut_export(action="submit", kind="export", format="mp4", timeline_id="<inspected timeline>")` and bind the timeline you inspected and edited. The render snapshot resolves that timeline's media, so omitting `timeline_id` renders the Project **default** timeline instead — omit it only when the user explicitly asks for the project default timeline.
 2. Use `kind="frame"` for one still or `kind="export"` with `range`, `output`, and a media `format` for a file.
 3. Poll `aixcut_export(action="get", job_id=...)` until terminal.
 4. A successful result has `render_mode="headless"` and a short-lived artifact `download_url`. Report its format, content type, byte size, and expiry. Never present it as a permanent link.

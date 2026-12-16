@@ -1,5 +1,7 @@
 # Timeline Editing Tool Actions
 
+新增视频片段时用 `local_edit` 或 `full_assembly`，在 `authorized_actions` 中写完整的 `aixcut_clip.add`。图片也用 `kind="video"`。新增背景轨后先核对轨道顺序，再抽帧确认背景没有遮住主体。
+
 This reference lists fields for each action. Follow the main Skill for workflow, idempotency, and completion rules.
 
 ## Common fields

@@ -113,6 +113,10 @@ const REPLACEMENTS = [
     '',
   ],
   [
+    '| Upload a file the Agent itself holds | `aixcut_media(action="prepare_upload")`, `aixcut_media(action="complete_upload")` |\n',
+    '',
+  ],
+  [
     'Create a temporary upload link after headed-browser or bridge startup fails',
     'Create a temporary upload link when uploading from a browser or mobile device',
   ],

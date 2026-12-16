@@ -21,6 +21,8 @@ Use this Skill for multi-stage work, such as turning source media into a 60-seco
 
 Before choosing clips, state the editorial intent in one short note: the audience, the main subject or claim, the emotional or practical outcome, and the target duration/platform. Then make a small shot plan that gives each shot a job: opening context or hook, development, proof/detail, and closing action or landing. Choose the strongest material that supports the claim; do not add a hook that repeats the body or add B-roll only to fill empty time.
 
+Prefer the dominant source aspect ratio when no delivery format is specified. For mixed formats, inspect the first frame and each orientation change. Keep faces and text in frame. If filling the canvas cuts them off, retain the full shot over a deliberate background.
+
 Freeze the intent, shot order, target canvas, duration budget, preserve list, and requested audio state before the first structural write. If a later decision changes the speech timing or shot order, invalidate dependent captions, overlays, music placement, and evidence and rebuild only those affected stages.
 
 ## Tool selection
@@ -119,7 +121,7 @@ The effective order is visual structure → conditional voice → captions from 
 3. **Voice intent and script:** For `preserve-original`, reuse the source voice. For `generate-voice` or `replace-original`, follow `aixcut-generation` in the requested content language. Use `aixcut-voice` for a Project voice draft or when the user asks for or accepts traditional TTS. If the state is `needs-clarification`, pause for the one missing decision.
 4. **Place voice and check its transcript:** Run this stage for a requested generated or replacement voice. After placing the published audio, read its `transcript_status`. For Seed Audio, use the timed transcript from the generated SRT.
 5. **Captions:** Generate captions only when the audio that is actually on the timeline has `transcript_status=available`. Never use the voice script as a transcript or claim transcription is complete from the script alone. If the status is not `available`, skip automatic captions and report the returned state.
-6. **Background music:** Add a separate audio track only for `add-music` after explicit user request or confirmation. For `no-music` and `optional-music`, do not generate or add music. When enabled, add fades at both ends; after read-back, lower the created clip with `aixcut_audio(action="update", target="clip:...", volume=0.2–0.4)` so narration remains clear.
+6. **Background music:** Add a separate audio track only for `add-music` after explicit user request or confirmation. For `no-music` and `optional-music`, do not generate or add music. When enabled, set fades and a speech-safe level on add. If speech is masked, adjust with `aixcut_audio(action="update", target="clip:...", volume=0.2–0.4)` so narration remains clear.
 7. **Review:** Read the timeline, source audio, voice state, transcript status, captions, and music state and check each stated requirement. Verify captions and visual annotations independently; the caption track must contain only spoken subtitle clips, while art text and Motion Graphs remain on their dedicated tracks.
 8. **Export (only when requested):** Run this stage once, after every requested stage is finished, and only when the user requested or explicitly authorized an export; never export between stages. Use `aixcut-export` to export from the Project page and poll status. The browser downloads the file; report its filename and size.
 
@@ -140,7 +142,7 @@ For upload, asynchronous generation, voice rendering, transcription, or export, 
 - **Voice generation does not imply captions exist.** Wait for `transcript_status=available`, regenerate captions, and read them back.
 - **A complete assembly request does not imply voice or music.** Honor the resolved intent state and keep optional or unmentioned music off.
 - **Music needs fades.** Without fades, it can start or stop abruptly.
-- For measured rhythm or shot boundaries, use `aixcut_frontend(action="analyze_source")` with `beats` or `scene_cuts` when available. Use source milliseconds in windows up to 30 s. Protect dialogue. Never edit on an analysis-only request.
+- For measured rhythm or shot boundaries, use `aixcut_frontend(action="analyze_source")` with `mode` set to `beats` (audio required) or `scene_cuts` when available. Supply `media_id`, `start_ms` and `end_ms` in source milliseconds, up to 30 s per window. Protect dialogue. Never edit on an analysis-only request. Keep end_ms within duration_ms. Silence and beats need audio, scene cuts need video.
 - **Balance voice and music.** Music overpowering narration is a common quality issue.
 - **The browser owns local source files.** Full local video is not uploaded. Audio may be extracted for transcription and visual understanding uses on-demand frame capture. The Project page performs final export; do not treat local originals as missing.
 
