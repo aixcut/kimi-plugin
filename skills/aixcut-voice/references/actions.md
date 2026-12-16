@@ -9,7 +9,7 @@ The `aixcut-voice` Skill keeps its user-facing name. Its MCP workflow uses the p
 | aixcut_generate(action="speech_edit") | — | `operation` | Atomically add, update, delete or move paragraphs. |
 | aixcut_generate(action="speech_quote") | — | exactly one of `segments` or `all=true` | Quote 1–50 nonempty paragraphs and freeze their recovery identities. |
 | aixcut_generate(action="speech_submit") | — | `recovery` | Submit the exact frozen recovery after its quoted price is accepted. |
-| aixcut_audio(action="add") | — | media ref | Place explicitly requested published speech audio on the timeline. |
+| aixcut_audio(action="add") | — | `items` with a media ref | Place explicitly requested published speech audio on the timeline. |
 | aixcut_generate(action="get") | — | `job_id` | Read each returned Job until terminal. |
 
 ## Paragraph edits

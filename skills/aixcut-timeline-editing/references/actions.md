@@ -6,7 +6,7 @@ This reference lists fields for each action. Follow the main Skill for workflow,
 
 ## Common fields
 
-- `project_id`: Optional; defaults to the active Project.
+- `project_id`: Required for `aixcut_project` edits. Where optional, defaults to the active Project.
 - `idempotency_key`: Optional; the server generates one when omitted. Reuse it only for an identical retry. A new write intent needs a new key.
 - `target` / `targets`: Stable refs or IDs returned by a read operation such as `aixcut_read(view="clips")`; never guess UUIDs.
 - `items`: Array whose item fields are checked by the live Tool Schema.
@@ -229,7 +229,7 @@ For `aixcut_text(action="add")`, per-item `start_ms` and `duration_ms` belong in
 | aixcut_layout(action="reset") | — | `targets` | — | Return clips to automatic centered placement |
 | aixcut_style(action="update") | — | `target`, `style` | `node_id` | Merge style properties into one clip |
 | aixcut_style(action="set") | — | `items` | — | Apply the same style merge to several clips |
-| aixcut_style(action="reset") | — | `targets` | `node_id` | Restore the purpose default style |
+| aixcut_style(action="reset") | — | `targets` | — | Restore the purpose default style |
 | aixcut_arrange(action="delete") | — | `targets` | — | Delete several clips and everything they own |
 | aixcut_arrange(action="duplicate") | — | `items` | — | Copy several clips to their own start offsets |
 | aixcut_arrange(action="move") | — | `items` | — | Move several clips to new times or same-kind tracks |
@@ -242,16 +242,16 @@ For `aixcut_text(action="add")`, per-item `start_ms` and `duration_ms` belong in
 | aixcut_track(action="cleanup") | — | — | — | Remove eligible empty tracks |
 | aixcut_track(action="clear") | — | — | `target`, track | Clear clips while keeping the track |
 | aixcut_track(action="delete") | — | — | `target`, track | Delete a track and its clips/components |
-| aixcut_project(action="canvas") | — | — | `preset`, `width`, `height`, `fps` | Update canvas settings; explicit dimensions take precedence |
-| aixcut_project(action="clear") | — | — | — | Delete all clips and voice segments from the active Project |
-| aixcut_project(action="update") | — | `title` | — | Rename the Project |
+| aixcut_project(action="canvas") | — | `project_id`, `timeline_id` | `preset`, `width`, `height`, `fps` | Update canvas settings; explicit dimensions take precedence |
+| aixcut_project(action="clear") | — | `project_id`, `plan_context` | — | Delete all clips and voice segments from the active Project |
+| aixcut_project(action="update") | — | `project_id`, `title` | — | Rename the Project |
 | aixcut_timeline(action="list") | — | — | — | List independent Project timelines |
 | aixcut_timeline(action="history") | — | — | — | Read the Project edit stack |
 | aixcut_timeline(action="receipt") | — | `idempotency_key` | — | Check the original creation/duplication request after a lost confirmation |
 | aixcut_timeline(action="undo") | — | `operation_id` | — | Undo only the Project stack head |
 | aixcut_timeline(action="redo") | — | `operation_id` | — | Redo only the Project stack head |
-| aixcut_timeline(action="create") | — | — | `name`, `source_timeline_id` | Create blank or source-copied timeline |
-| aixcut_timeline(action="duplicate") | — | `source_timeline_id` | `name` | Duplicate a timeline as a new version |
+| aixcut_timeline(action="create") | — | — | `preset`, `width`, `height`, `fps`, `name`, `source_timeline_id` | Create blank or source-copied timeline |
+| aixcut_timeline(action="duplicate") | — | `source_timeline_id` | `preset`, `width`, `height`, `fps`, `name` | Duplicate a timeline as a new version |
 | aixcut_timeline(action="rename") | — | `timeline_id`, `name` | — | Rename a timeline |
 | aixcut_timeline(action="delete") | — | `timeline_id` | — | Delete a timeline; retain at least one |
 | aixcut_timeline(action="reorder") | — | `timeline_ids` | — | Reorder timelines using the complete list |

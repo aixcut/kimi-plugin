@@ -11,7 +11,7 @@ State the caption task's current status and next step when useful. Continue safe
 
 Caption content belongs to this Skill. Do not edit captions with the generic text Tool. The caption track may contain only real spoken words or user-provided subtitle copy. Visual annotations such as ingredient labels, arrows, callouts, titles, dashed or dotted circles, animated highlights, and Motion Graphs belong to their dedicated visual tracks and must never be represented as captions.
 
-The caption track contains spoken or user-supplied subtitle copy only. Ingredient labels, arrows, callouts, titles, dashed or dotted circles, and Motion Graphs are separate visual elements; do not add them as captions or treat them as satisfied by subtitle text.
+For new timed captions, batch items on the output timeline after the final cut. Map each word to its clip, then set `start_ms` and `duration_ms`. Split at natural phrases, never across a speaker change. Use one high-contrast style within the safe area. Check the longest line and both sides of cuts together. Read captions without limit or offset.
 
 ## Determine the caption source first
 

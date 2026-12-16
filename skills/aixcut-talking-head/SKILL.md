@@ -15,9 +15,9 @@ State the current editing stage and next step when useful. Reuse the user's stat
 
 ## Short path
 
-1. Read `aixcut_read(view="source_lines")` in pages. The default is 200 rows; follow `next_offset` until `has_more=false` to get the full speech text and timing. Do not request all `word-time` data at once.
-2. After identifying the lines to edit, use `selectors` with `include=["word-time"]` for word-level timing; request at most 50 rows per page.
-3. Apply the requested edit with the appropriate published speech operation.
+1. Start with `aixcut_read(view="source_lines", source=media_id, include=["time"])` (200 lines by default). Omit timeline_id. Follow `next_offset` while `has_more` for full edits. Reuse unchanged lines. For a known short excerpt, request only its selectors with word-time directly.
+2. Only for uncertain cuts, batch `selectors` on the same source with `include=["word-time"]`, limit 50. Keep breaths at sentence boundaries. Never infer a pause from missing analysis.
+3. For new assembly, batch consecutive takes in story order (hook, context, payoff). Use `source_start_ms` and `duration_ms` per item. Omit output start_ms for contiguous cuts. For existing speech, edit only requested ranges. Read back once per batch.
 4. Captions follow the primary speech track. When needed, synchronize or regenerate them with `aixcut_caption(action="regenerate")`.
 5. Read back `timeline` or `speech` to confirm the result.
 
@@ -25,7 +25,7 @@ State the current editing stage and next step when useful. Reuse the user's stat
 
 | Intent | Tool |
 | --- | --- |
-| Read speech text and timing | `aixcut_read(view="source_lines")`, `aixcut_read(view="speech")` |
+| Read speech text and timing | `aixcut_read(view="source_lines", source=media_id, include=["time"])`, `aixcut_read(view="speech")` |
 | Remove, trim, replace or reorder speech segments | `aixcut_speech` |
 | Find a phrase's timing or fix a misheard word | `aixcut_transcript` |
 | Synchronize, regenerate or restyle captions | `aixcut_caption` |

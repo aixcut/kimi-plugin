@@ -9,7 +9,7 @@ description: "Mandatory entry for every Aixcut task: context, intent routing, re
 
 Follow [language](references/language.md), [conversation guidance](references/conversation-guidance.md), and [ownership](references/model.md). Choose [one route](references/intent-routing.md). Load specialists on demand.
 
-When no installed Aixcut Skill is available, call `aixcut_agent_bootstrap(action="start", intent=...)` before using other Aixcut tools. Installed plugin Skills take precedence and do not need that bootstrap call.
+Check selector, fields and enums first. Only without Skills or when required, bootstrap by intent (speech: `aixcut_agent_bootstrap(action="start", intent="talking_head")`). Edit/export only through Aixcut.
 
 Kimi owns plugin installation and updates through its plugin center. Do not run package-manager or marketplace commands from this Skill. After the user updates the plugin, start a new conversation before relying on newly loaded Skills or MCP tools.
 
@@ -23,7 +23,9 @@ Read before writes; use returned refs. Reuse read evidence while Project, timeli
 
 Keep independent read calls parallel. Structural writes on the same timeline stay serial. Group same-action items in one call and keep per-item timing, style, and highlight data inside each item. Only the live Tool Schema decides what may be combined. Read affected views after each atomic batch.
 
-Reuse `idempotency_key` only for identical, explicitly permitted retries. For `status_unknown`, confirm the receipt before taking any dependent write. For `async`, follow `job_id` and `next_action` until terminal. Business fields are in `result`; `noop` is final, `applied_with_warning` requires reporting warnings.
+`page_status`: omit `timeline_id`. Edits: omit auto-keys or supply UUID v4. `schedule_run_now` and `preview_synthetic_avatar` require keys. `mutation_receipt`: original key/ID.
+
+Reuse `idempotency_key` only for identical, authorized retries. Resolve `status_unknown` before dependent writes. For `async`, follow `job_id` and `next_action` until terminal. Read `result`. `noop` is final. Report `applied_with_warning` warnings.
 
 Kimi handles OAuth; do not call `aixcut_login` first. Never use curl, direct database writes, invented server paths or results, bypass permissions, or expose tokens. Verify responses before reporting success.
 

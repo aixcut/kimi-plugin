@@ -64,7 +64,7 @@ Voice, captions, and export have dedicated Skills: `aixcut-voice`, `aixcut-capti
 | Batch delete, copy, move, gaps and playhead trims | `aixcut_arrange(action="delete")`, `aixcut_arrange(action="move")` |
 | Tracks | `aixcut_track(action="ensure")`, `aixcut_track(action="update")` |
 | Versions and timelines | `aixcut_timeline(action="list")`, `aixcut_timeline(action="duplicate")` |
-| Canvas or full cleanup | `aixcut_project(action="canvas")`, `aixcut_project(action="clear")` |
+| Canvas or full cleanup | `aixcut_project(action="canvas", project_id=project_id, timeline_id=sequence_id, preset=chosen_preset)`, `aixcut_project(action="clear", project_id=project_id, plan_context=plan)` |
 | Remote browser actions | `aixcut_frontend(action="page_status")`, `aixcut_frontend(action="capture_timeline_frames")` |
 | Upload through a temporary upload link | `aixcut_upload_link(action="create")`, `aixcut_upload_link(action="status")` |
 
@@ -96,12 +96,12 @@ Treat every requested visual annotation as a typed timeline element before writi
 - `created` contains typed entries `{ id, ref, type }`. A caption or text write can create both clip rows and component rows, so count the `clip:` entries when reporting actual clips.
 - `duplicate: true` means the UUID replayed an earlier successful write and did not add another change.
 - For `status_unknown`, preserve every original parameter and reuse the same UUID.
-- Never reuse a UUID for different parameters or intent. A same-key retry against the same project, timeline and action is treated as a replay (`duplicate: true`) even when the re-planned payload drifted; `NLE_IDEMPOTENCY_CONFLICT` means the key was reused for a different target, so check the timeline before redoing with a fresh UUID.
+- Never reuse a UUID for different parameters or intent. On `NLE_IDEMPOTENCY_CONFLICT`, check the original `mutation_receipt` and read back the target. Never switch keys or retry automatically. Only an exact mutation hash match confirms a duplicate.
 
 ## Canvas, audio, and tracks
 
-- A new Project may start at `0×0`. The first visual write chooses the source dimensions; if none are available, the server falls back to `1920×1080` and returns `MCP_CANVAS_DEFAULTED`. Use `aixcut_project(action="canvas")` for an explicit portrait or other ratio.
-- Canvas presets are `landscape|fhd|fullhd|1080p` = 1920×1080, `portrait|vertical` = 1080×1920, `square` = 1080×1080, `hd|720p` = 1280×720, and `uhd|4k` = 3840×2160. An unknown preset returns `MCP_CANVAS_PRESET_INVALID`; it is never silently ignored. `aixcut_timeline(action="create")` does not accept canvas fields; create first, then call `aixcut_timeline(action="update", ...)`.
+- A new Project may start at `0×0`. The first visual write chooses the source dimensions; if none are available, the server falls back to `1920×1080` and returns `MCP_CANVAS_DEFAULTED`. Use `aixcut_project(action="canvas", project_id=project_id, timeline_id=sequence_id, preset=chosen_preset)` for an explicit portrait or other ratio.
+- Canvas presets are `landscape|fhd|fullhd|1080p` = 1920×1080, `portrait|vertical` = 1080×1920, `square` = 1080×1080, `hd|720p` = 1280×720, and `uhd|4k` = 3840×2160. An unknown preset returns `MCP_CANVAS_PRESET_INVALID`; it is never silently ignored. `aixcut_timeline(action="create")` accepts `preset` or both `width` and `height`, plus optional `fps`. Set them on creation.
 - `aixcut_read` clip-list views (`clips`, `captions`, `text`, `audio`) accept top-level `track` and `kind` filters, and also the legacy nested `filters.track_id` and `filters.kind` forms. The top-level form is preferred.
 - A caption `update` that only changes clip columns such as `start_ms` or `duration_ms` does not require text component values. Add `text`, `style`, `x`, or `y` only when the component itself must change.
 - Set known levels and fades once with `aixcut_audio(action="add", items=[{media_id: id, gain_db: -20, fade_in_ms: 120, fade_out_ms: 400}])`. Choose gain_db or volume, never both. For existing audio use `aixcut_audio(action="update", target="clip:...", volume=0.25)` for level and `aixcut_audio(action="fade", target="clip:...", fade_in_ms=120, fade_out_ms=400)` for fades.
