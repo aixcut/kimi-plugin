@@ -25,7 +25,7 @@ Read before writes; use returned refs. Reuse read evidence while Project, timeli
 
 Keep independent read calls parallel. Structural writes on the same timeline stay serial. Group same-action items in one call and keep per-item timing, style, and highlight data inside each item. Only the live Tool Schema decides what may be combined. Read affected views after each atomic batch.
 
-`page_status`: omit `timeline_id`. Edits: omit auto-keys or supply UUID v4. `schedule_run_now` and `preview_synthetic_avatar` require keys. `mutation_receipt`: original key/ID.
+`page_status`: omit `timeline_id`. Edits: save a fresh UUID v4 before writing. `schedule_run_now` and `preview_synthetic_avatar` require keys. `mutation_receipt`: original key/ID.
 
 Reuse `idempotency_key` only for identical, authorized retries. Resolve `status_unknown` before dependent writes. For `async`, follow `job_id` and `next_action` until terminal. Read `result`. `noop` is final. Report `applied_with_warning` warnings.
 

@@ -6,9 +6,15 @@ Use this reference after `aixcut-basics` and before selecting a Tool. Inspect ex
 
 Follow live schemas. Reuse receipts for the same project, timeline and revision. For source_lines request include=["time","word-time"]. Map words by (source time − source in) / speed + clip start. Fall back to sentence boundaries, never even spacing. Batch caption.add with items[].style. caption.style requires target/targets even with style_scope. Read view=style with track once. For view=component use owner=clip:<id> to list or target=component:<id> to inspect. After trimming check caption end and duration_ms.
 
-keyframe.set takes top-level owner/property_id/value_type and replaces the curve with items. Append with add. Use target=kf:<id> for update. Poll exports per retry_after_seconds or next_action.after_seconds and stop on completion.
+keyframe.set takes top-level owner/property_id/value_type and replaces the curve with items. Append with add. Use target=kf:<id> for update.
+
+For manual export, awaiting_user_confirmation means the Studio dialog opened. Do not poll export_timeline_status or start another export. Confirm the download before reporting success. For asynchronous jobs, follow retry_after_seconds or next_action.after_seconds.
+
+On HTTP 429, pause for Retry-After. If missing, wait one minute before a single read probe. After a lost write response, reconcile the original receipt or job in the original project before any further edit. Never switch projects to retry. For audio_activation_required, ask the user to play once in the same Studio tab, then recheck once after playback stops.
 
 ## Choose one route
+
+Open, create, switch or reconnect a project (打开项目): load aixcut-projects first. Use only the built-in browser for private handoffs. Never launch the system browser automatically.
 
 只分析时不写入。静音检测走 `aixcut-talking-head`，节拍与镜头检测走 `aixcut-video-assembly`。
 

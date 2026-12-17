@@ -56,7 +56,7 @@ Use Project Media IDs and file revisions from current reads. Sample original spe
 
 Name the spoken language or accent, voice, and intent, then quote the exact lines. Keep performance instructions outside the quotes and describe audible changes such as emphasis, pauses, or breaths. In dialogue, bind each role to `@音频1`, `@音频2`, and so on in reference order. For sound scenes, describe the continuous sounds, what brings each new sound in, and how the scene ends. Use time windows only for important cues and align cuts to the actual audio.
 
-Examples adapted from the [Ark template gallery](https://console.volcengine.com/ark/region:cn-beijing/experience/audio-generation?model=doubao-seed-audio-1-5-261128). Replace lines, roles, and timing with the current brief.
+Examples adapted from the [Ark template gallery](https://console.volcengine.com/ark/region:cn-beijing/experience/audio-generation). Replace lines, roles, and timing with the current brief.
 
 **Memory monologue · 青春回忆**
 

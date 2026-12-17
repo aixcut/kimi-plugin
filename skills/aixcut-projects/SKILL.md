@@ -5,6 +5,18 @@ description: "List, create, open, switch, or exit an Aixcut Project. Do not use 
 
 # Aixcut Projects
 
+If navigation is NO_NAVIGATION and the built-in browser is unavailable, stop. Reply directly in the user's language: “The built-in browser is unavailable, so I can't display this project.” Do not call another tool. Never launch a shell or external browser. For a list-only result, return the supplied list directly.
+For OPEN_INTERNAL use the visible built-in browser with a private handoff. For REUSE_EXISTING focus the matching tab. For WAIT_READY with navigation_rechecked=true, report that the page is still loading and stop. Otherwise wait and recheck page status once.
+For a requested switch, verify the selected built-in tab matches the target project before reporting it is visible. A queued response, page readiness or a focused flag alone cannot confirm foreground selection. If selection cannot be verified, report that limitation without reopening.
+
+Use result.navigation on aixcut_open and result.data.navigation on page_status. Set internal_browser_available=false when no private built-in browser is available. Only pass a fresh browser_handoff.url privately to the original host's visible built-in browser. Never expose the token. After opening a Project, check page_status with the target project_id and navigation_pending=true. Only if WAIT_READY lacks navigation_rechecked, wait 5 seconds and recheck once. Never claim readiness before project_page_ready=true. OPEN_INTERNAL on a preflight probe requires aixcut_open(target="project") first. Never repeat new_project. If these fields are absent on an older server, verify the exact bound Project before reuse. OAuth stays with the host.
+
+“调出来给我看”, “show” and “switch to” request navigation. Never focus a different Project. Set navigate=true on project_list only for explicit list-page navigation. Omit optional fields unsupported by the live schema.
+
+For list-only requests use `aixcut_open(target="project_list")` and return `data.projects`. Ignore the handoff for this request. For navigation, never send a handoff to another client. If asked for a link, share only the clean `editor_url`.
+
+For workspace-only media calls, use workspace_id without requiring a Project. Before Project page work, follow next_action and call page_status with project_id and no timeline_id. Require project_page_ready=true or, on older servers, a matching ready Project page on the bound client. If still loading, wait once and recheck, then stop. Never repeat creation, import, paid submission or a write on timeout. Recover by receipt or read back state. Before editing, reuse current project and revision data, validate media ranges and track refs, and batch compatible cuts. Quote before generation and poll the same job_id.
+
 ## Conversation guidance
 
 State whether the user is selecting, opening, creating, or leaving a Project and what happens next. After an open or create request, verify the page and active Project state before saying the user is ready to edit. If a required choice is missing, ask one concise question and recommend an option.
@@ -26,13 +38,13 @@ Call the one open operation that matches the request:
 | Intent | Arguments |
 | --- | --- |
 | Open Studio | `aixcut_open(target="studio")` |
-| Open the Project list | `aixcut_open(target="project_list")` |
+| Open the Project list | `aixcut_open(target="project_list", navigate=true)` |
 | Create and enter a Project | `aixcut_open(target="new_project", title="...", description="optional")` |
 | Open a specific Project | `aixcut_open(target="project", project_id="...")` |
 
 When later work needs the editor page (frame capture, page-based export, or asking the user to upload media), use `aixcut_open(target="project")`. Opening Studio or the Project list does not bind editor actions to a Project.
 
-After a successful call, immediately open the complete `result.browser_handoff.url` in Kimi's built-in browser using the host's browser-opening capability. If that capability is unavailable, ask the user to open the returned page in Kimi's built-in browser through the host's normal link flow.
+Only for requested navigation with a fresh handoff, open the complete `result.browser_handoff.url` in Kimi's built-in browser using the host's browser-opening capability. If that capability is unavailable, report the limitation and stop.
 
 Preserve the URL and its one-time `session_token` exactly. Do not compose a plain Project URL or use `editor_url` for MCP session binding. Do not print or persist the handoff URL.
 
@@ -44,7 +56,7 @@ Preserve the URL and its one-time `session_token` exactly. Do not compose a plai
 - Canvas, clear, and rename operations require their target `project_id` explicitly. Never let a Project-level mutation resolve its target from the previous active Project.
 - `result.data.project_id`, `result.data.sequence_id`, and `result.data.project` identify the created Project and sequence.
 - `result.page_open_requested: true` means the server requested that the page open; it does not prove the page is connected. A host opening result of `queued` also does not mean it is connected.
-- Top-level `next_action` is usually `wait_then_read`. Wait about 5 seconds, then call `aixcut_frontend(action="page_status")` if the next operation needs the page.
+- Top-level `next_action` is usually `wait_then_read`. Wait about 5 seconds, then call `aixcut_frontend(action="page_status", project_id=target_id, navigation_pending=true)` if the next operation needs the page.
 
 Only confirm page presence when the next action needs it. Timeline reads/writes and voice script/settings writes do not require the editor page; voice rendering, frame capture, page export, and user-assisted upload do. Require `presence_connections >= 1` and confirm that the target Project appears in `pages`; a different online Project is not sufficient. If the target is absent, stop and ask the user to open or switch to that Project in this MCP session. Do not call an open operation again or treat `queued` as connected. Once the target is online, retry the original page action at most once.
 
