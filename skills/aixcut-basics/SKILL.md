@@ -5,6 +5,9 @@ description: "Mandatory entry for every Aixcut task: context, intent routing, re
 
 # Aixcut MCP Basics
 
+Follow live schemas. Reuse receipts for the same project, timeline and revision. For source_lines request include=["time","word-time"]. Map words by (source time − source in) / speed + clip start. Fall back to sentence boundaries, never even spacing. Batch caption.add with items[].style. caption.style requires target/targets even with style_scope. Read view=style with track once. For view=component use owner=clip:<id> to list or target=component:<id> to inspect. After trimming check caption end and duration_ms.
+keyframe.set takes top-level owner/property_id/value_type and replaces the curve with items. Append with add. Use target=kf:<id> for update. Poll exports per retry_after_seconds or next_action.after_seconds and stop on completion.
+
 筛选素材用 `aixcut_read(view="sources")`，按需传顶层 `query`（标题子串）和 `media_type`，不要嵌套在 sources 下。只分析时不写入。
 
 Follow [language](references/language.md), [conversation guidance](references/conversation-guidance.md), and [ownership](references/model.md). Choose [one route](references/intent-routing.md). Load specialists on demand.
