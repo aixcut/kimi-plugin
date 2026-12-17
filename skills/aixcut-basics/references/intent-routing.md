@@ -2,6 +2,12 @@
 
 Use this reference after `aixcut-basics` and before selecting a Tool. Inspect existing Project state first when it can answer the question. Do not turn missing information into a fixed questionnaire.
 
+## Editing parameters
+
+Follow live schemas. Reuse receipts for the same project, timeline and revision. For source_lines request include=["time","word-time"]. Map words by (source time − source in) / speed + clip start. Fall back to sentence boundaries, never even spacing. Batch caption.add with items[].style. caption.style requires target/targets even with style_scope. Read view=style with track once. For view=component use owner=clip:<id> to list or target=component:<id> to inspect. After trimming check caption end and duration_ms.
+
+keyframe.set takes top-level owner/property_id/value_type and replaces the curve with items. Append with add. Use target=kf:<id> for update. Poll exports per retry_after_seconds or next_action.after_seconds and stop on completion.
+
 ## Choose one route
 
 只分析时不写入。静音检测走 `aixcut-talking-head`，节拍与镜头检测走 `aixcut-video-assembly`。
