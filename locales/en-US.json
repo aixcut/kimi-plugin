@@ -1,7 +1,7 @@
 {
-  "displayName": "Aixcut",
-  "shortDescription": "All-in-one AI video editing for five scenarios",
-  "longDescription": "Your all-in-one video editing expert. Create videos faster across five scenarios: talking-head fine cuts, livestream clips, e-commerce feed ads, TV commercials, and batch content production. Aixcut Studio supports exporting project files to major post-production software.",
+  "displayName": "Aixcut AI Video Editor",
+  "shortDescription": "Trim talking-head videos, clip livestream highlights and add captions automatically.",
+  "longDescription": "Tell Aixcut how you want your video edited. Cut retakes and long pauses from talking-head footage, turn a livestream into short clips by topic, or add captions and AI voiceovers. Create e-commerce ads and TV commercials, then use batch content production to adapt them for different platforms. Export editable projects from Aixcut Studio to major post-production tools.",
   "developerName": "Aixcut",
   "tryPrompts": [
     "Tighten this talking-head edit by removing mistakes and repetition while preserving meaning and captions",
