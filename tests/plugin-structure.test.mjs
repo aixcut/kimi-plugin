@@ -102,9 +102,13 @@ test("marketplace copy leads with the five video-editing scenarios", () => {
   const manifest = readJson("kimi.plugin.json");
   const locale = JSON.parse(readFileSync(join(root, "locales/en-US.json"), "utf8"));
 
-  assert.match(manifest.description, /全能剪辑专家.*口播精剪.*直播切片.*电商信息流.*TVC 广告.*矩阵批量生产/);
+  assert.equal(manifest.interface.displayName, "Aixcut 全能视频剪辑专家");
+  assert.match(manifest.description, /视频剪辑.*口播精剪.*直播切片.*电商信息流.*TVC 广告.*批量/);
+  for (const keyword of ["剪辑", "AI剪辑", "视频剪辑", "AI视频剪辑", "自动字幕"]) {
+    assert.ok(manifest.keywords.includes(keyword), keyword);
+  }
   assert.match(manifest.interface.longDescription, /Aixcut Studio 支持将工程文件导出至主流后期软件/);
-  assert.match(manifest.interface.shortDescription, /AI 视频剪辑/);
+  assert.match(manifest.interface.shortDescription, /AI剪辑.*口播.*直播.*字幕.*配音/);
   assert.match(locale.longDescription, /talking-head.*livestream.*e-commerce.*TV commercials.*batch content production/i);
   assert.match(locale.mcpOverrides.aixcut.description, /talking-head.*livestream.*e-commerce.*TVC.*batch content production/i);
   assert.equal(manifest.interface.tryPrompts.length, 3);

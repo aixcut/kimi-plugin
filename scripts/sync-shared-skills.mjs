@@ -48,6 +48,8 @@ const excludedFiles = new Set(['aixcut-basics/references/plugin-maintenance.md']
  * 后面那句完整的宿主语义替换就再也匹配不到。
  */
 const REPLACEMENTS = [
+  // Keep the public gallery link without the vendor-specific model selector.
+  ['/experience/audio-generation?model=doubao-seed-audio-1-5-261128', '/experience/audio-generation'],
   // 插件维护归宿主，Kimi 不走 Codex 的 marketplace 命令
   [
     'At the start of the first Aixcut workflow in each new Codex task, follow [plugin maintenance](references/plugin-maintenance.md) once.',
