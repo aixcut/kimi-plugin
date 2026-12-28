@@ -42,6 +42,6 @@ This Skill owns the boundary between Kimi and the Aixcut MCP server. Load it bef
 
 - Export requires explicit user authorization. A finished edit can prompt the user to export manually or ask the Agent to export; it is not export authorization.
 - Kimi has a built-in browser, but browser rendering is usable only when the target Project page is online and its `capabilities` include `export_timeline`. Use that page path when available.
-- If browser rendering is unavailable, use headless rendering only when every source is cloud-readable. Browser-local-only sources do not silently fall back to headless; ask the user to open the Project page or upload the originals.
+- Server-side headless rendering is currently disabled. Always use browser rendering (`aixcut_frontend(action="export_timeline")`) on the online Project page; if the page is offline or unavailable, ask the user to open the Project page and export manually.
 - Browser export success means the download was dispatched. Report `delivery.state` and `file_verified=false`; present a local path only when Kimi provides a verified path.
 - Do not automatically upload the rendered file, download it back, run ffprobe, or analyze it after export. Do those steps only after a separate user request.
