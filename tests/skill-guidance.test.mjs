@@ -70,19 +70,16 @@ test("created or duplicated timelines are activated and verified", () => {
   }
 });
 
-test("headless export binds the timeline it renders", () => {
-  assert.match(exportSkill, /aixcut_export\(\s*action="submit"[^)]*timeline_id/i);
-  assert.match(exportSkill, /omit[^.]{0,200}default timeline/i);
-  assert.match(exportSkill, /RENDER_SEQUENCE_NOT_FOUND/);
-  assert.match(exportSkill, /RENDER_CANVAS_SIZE_INVALID/);
-  assert.match(knownErrorsSkill, /RENDER_SEQUENCE_NOT_FOUND/);
-  assert.match(knownErrorsSkill, /RENDER_CANVAS_SIZE_INVALID/);
+test("export uses browser rendering and disables headless export", () => {
+  assert.match(exportSkill, /aixcut_frontend\(action="export_timeline"\)/);
+  assert.match(exportSkill, /headless rendering.*disabled|disabled.*headless/i);
+  assert.doesNotMatch(exportSkill, /aixcut_export\(\s*action="submit"/i);
 });
 
-test("exports require authorization and capability-based renderer choice", () => {
+test("exports require authorization and browser-only renderer choice", () => {
   assert.match(exportSkill, /authorization gate/i);
   assert.match(exportSkill, /capabilities.*export_timeline/is);
-  assert.match(exportSkill, /headless rendering.*only when.*cloud-readable/is);
+  assert.match(exportSkill, /headless rendering.*disabled|disabled.*headless/is);
   assert.match(exportSkill, /prompt_opened=true/i);
   assert.match(exportSkill, /Do not call `export_timeline_status`/i);
   assert.match(exportSkill, /user owns the remaining export/i);
